@@ -1,48 +1,254 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Celeste Box — AI training and quality, technical writing, AI ethics and governance, research and independent projects.">
-  <title>Celeste Box — Research, Technology & Practice</title>
+  <meta name="description" content="Celeste Box — AI Ethics, Governance, Frontier Model Evaluation, Research & Technical Documentation.">
+  <title>Celeste Box — AI Ethics, Governance & Evaluation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#f7f6f2;--ink:#222522;--muted:#686c66;--line:#dcded7;--accent:#42665b;--paper:#fffefa;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Newsreader',serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}.wrap{width:min(1080px,calc(100% - 48px));margin:auto}
-    header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}.brand{font-size:14px;font-weight:700;letter-spacing:.03em}.nav{display:flex;gap:25px;font-size:13px;color:var(--muted)}
-    .hero{padding:100px 0 85px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end}.eyebrow,.kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--accent)}h1{font-family:var(--serif);font-size:clamp(52px,7vw,88px);font-weight:400;letter-spacing:-.045em;line-height:1.03;margin:20px 0 26px}.hero p{font-size:19px;line-height:1.6;max-width:650px;color:#4d524c}.hero-side{border-left:1px solid var(--line);padding:4px 0 4px 28px;color:var(--muted);font-size:14px}.hero-side strong{color:var(--ink);font-weight:500}.links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:28px;font-size:13px}.links a{border-bottom:1px solid var(--accent);padding-bottom:3px}
-    section{padding:64px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:190px 1fr;gap:30px;margin-bottom:35px}.section-head h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1;margin:0}.section-head p{max-width:640px;color:var(--muted);margin:4px 0 0}.item{display:grid;grid-template-columns:190px 1fr;gap:30px;padding:26px 0;border-top:1px solid var(--line)}.item:last-child{border-bottom:1px solid var(--line)}.item-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:6px}.item h3{font-size:20px;font-weight:500;margin:0 0 9px}.item p{color:var(--muted);margin:0;max-width:720px}.item .more{display:inline-block;margin-top:13px;font-size:13px;border-bottom:1px solid var(--line)}.project-name{font-family:var(--serif);font-size:27px!important;font-weight:400!important}
+    header{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}.brand{font-size:14px;font-weight:700;letter-spacing:.03em}.nav{display:flex;align-items:center;gap:25px;font-size:13px;color:var(--muted)}
+    .lang-switch{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;border:1px solid var(--line);background:var(--paper);padding:4px 9px;border-radius:3px}.lang-btn{background:none;border:none;padding:0;font:inherit;color:var(--muted);cursor:pointer}.lang-btn.active{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+    .hero{padding:92px 0 80px;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end}.eyebrow,.kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--accent)}h1{font-family:var(--serif);font-size:clamp(44px,6.2vw,76px);font-weight:400;letter-spacing:-.04em;line-height:1.05;margin:20px 0 26px}.hero p{font-size:18.5px;line-height:1.62;max-width:650px;color:#4d524c}.hero-side{border-left:1px solid var(--line);padding:4px 0 4px 28px;color:var(--muted);font-size:14px;line-height:1.8}.hero-side strong{color:var(--ink);font-weight:600;display:block;margin-bottom:10px}.links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:28px;font-size:13px}.links a{border-bottom:1px solid var(--accent);padding-bottom:3px}
+    section{padding:64px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:190px 1fr;gap:30px;margin-bottom:35px}.section-head h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1;margin:0}.section-head p{max-width:640px;color:var(--muted);margin:4px 0 0}.item{display:grid;grid-template-columns:190px 1fr;gap:30px;padding:26px 0;border-top:1px solid var(--line)}.item:last-child{border-bottom:1px solid var(--line)}.item-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding-top:6px;line-height:1.45}.item h3{font-size:20px;font-weight:500;margin:0 0 9px}.item p{color:var(--muted);margin:0;max-width:720px}.item .more{display:inline-block;margin-top:13px;font-size:13px;border-bottom:1px solid var(--line)}.project-name{font-family:var(--serif);font-size:27px!important;font-weight:400!important}
     .writing-links{display:flex;flex-wrap:wrap;gap:12px}.writing-links a{padding:13px 16px;border:1px solid var(--line);background:var(--paper);font-size:14px}.writing-links a:hover{border-color:var(--accent)}footer{padding:40px 0 55px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}.footname{font-family:var(--serif);font-size:24px;color:var(--ink)}
+    [data-lang="es"]{display:none}
+    html[lang="es"] [data-lang="en"]{display:none}
+    html[lang="es"] [data-lang="es"]{display:block}
+    html[lang="es"] span[data-lang="es"], html[lang="es"] a[data-lang="es"]{display:inline}
+    html[lang="es"] span[data-lang="en"], html[lang="es"] a[data-lang="en"]{display:none}
     @media(max-width:720px){.wrap{width:min(100% - 32px,1080px)}header{align-items:flex-start;gap:18px}.nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.hero{padding:65px 0;grid-template-columns:1fr;gap:32px}.hero-side{max-width:500px}.section-head,.item{grid-template-columns:1fr;gap:12px}.section-head h2{font-size:34px}.item{padding:22px 0}section{padding:48px 0}footer{flex-direction:column}}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header><a class="brand" href="#top">CELESTE BOX</a><nav class="nav"><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#writing">Writing</a></nav></header>
+    <header>
+      <a class="brand" href="#top">CELESTE BOX</a>
+      <nav class="nav">
+        <a href="#research" data-lang="en">Research</a>
+        <a href="#research" data-lang="es">Investigación</a>
+        <a href="#practice" data-lang="en">Evaluation & Practice</a>
+        <a href="#practice" data-lang="es">Evaluación y Práctica</a>
+        <a href="#projects" data-lang="en">Projects</a>
+        <a href="#projects" data-lang="es">Proyectos</a>
+        <a href="#writing" data-lang="en">Writing</a>
+        <a href="#writing" data-lang="es">Escritura</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <span>/</span>
+          <button type="button" class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+        </div>
+      </nav>
+    </header>
+
     <main id="top">
+      <!-- HERO -->
       <div class="hero">
-        <div><div class="eyebrow">Technology · Research · Practice</div><h1>Working across<br>systems, language<br>and technology.</h1><p>I work across AI training and quality, technical writing, and research on AI ethics and governance—bringing together a social-science perspective and a practical interest in how technology is built, evaluated and used.</p><div class="links"><a href="https://linkedin.com/in/incbox" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://substack.com/@celestebox" target="_blank" rel="noreferrer">Substack ↗</a><a href="https://medium.com/@celeste_box" target="_blank" rel="noreferrer">Medium ↗</a></div></div>
-        <aside class="hero-side"><strong>Current areas of work</strong><br><br>AI training, annotation and quality assurance<br>Technical writing and documentation<br>AI ethics, governance and social research<br>Independent projects and technical experimentation</aside>
+        <div>
+          <div class="eyebrow">AI Ethics · Governance · Evaluation Tooling</div>
+          <h1 data-lang="en">Concrete tools and frameworks for AI ethics, governance, and evaluation.</h1>
+          <h1 data-lang="es">Herramientas y marcos concretos para ética, gobernanza y evaluación de IA.</h1>
+
+          <p data-lang="en">I lead applied research in AI ethics and design practical evaluation protocols, rubrics, and oversight tools—bridging institutional accountability with how advanced models actually behave in deployment.</p>
+          <p data-lang="es">Dirijo investigación aplicada en ética de la IA y diseño protocolos, rúbricas y herramientas de evaluación y supervisión—conectando la rendición de cuentas institucional con el comportamiento real de los modelos avanzados en despliegue.</p>
+
+          <div class="links">
+            <a href="https://linkedin.com/in/incbox" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://substack.com/@celestebox" target="_blank" rel="noreferrer">Substack ↗</a>
+            <a href="https://medium.com/@celeste_box" target="_blank" rel="noreferrer">Medium ↗</a>
+            <a href="https://x.com/Celeste_Box" target="_blank" rel="noreferrer">X ↗</a>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div data-lang="en">
+            <strong>Core areas of focus</strong>
+            AI ethics tooling, protocols &amp; frontier evaluation<br>
+            AI governance &amp; public sector research<br>
+            Technical writing &amp; systems documentation<br>
+            Independent research &amp; applied tooling
+          </div>
+          <div data-lang="es">
+            <strong>Ejes principales de trabajo</strong>
+            Herramientas de ética de IA, protocolos y evaluación de frontera<br>
+            Gobernanza de IA e investigación en sector público<br>
+            Redacción técnica y documentación de sistemas<br>
+            Investigación independiente y herramientas aplicadas
+          </div>
+        </aside>
       </div>
-      <section id="work"><div class="section-head"><div class="kicker">01 / Work</div><div><h2>Practice</h2><p>Work grounded in careful evaluation, clear communication and attention to how systems behave in real contexts.</p></div></div>
-        <div class="item"><div class="item-label">AI Training & Quality</div><div><h3>Multilingual AI data & quality assurance</h3><p>Annotation and QA work involving multilingual data, speech datasets, segmentation, transcription review, guideline compliance and quality evaluation. Focused on accuracy, consistency and careful judgment within defined standards.</p></div></div>
-        <div class="item"><div class="item-label">Technical Writing</div><div><h3>Software, AI & developer documentation</h3><p>Technical writing and editing for software, APIs and AI-related products. Translating complex material into documentation that is clear, usable and structured around the reader’s needs.</p><a class="more" href="https://celestebox.github.io/technical-writing-portfolio/" target="_blank" rel="noreferrer">Explore writing portfolio ↗</a></div></div>
+
+      <!-- 01 / RESEARCH & LEADERSHIP -->
+      <section id="research">
+        <div class="section-head">
+          <div class="kicker" data-lang="en">01 / Research &amp; Leadership</div>
+          <div class="kicker" data-lang="es">01 / Investigación y Dirección</div>
+          <div>
+            <h2 data-lang="en">Operationalizing AI ethics</h2>
+            <h2 data-lang="es">Operacionalizar la ética de la IA</h2>
+            <p data-lang="en">Translating high-level governance principles into concrete evaluation instruments, validation protocols, and institutional research.</p>
+            <p data-lang="es">Traducir principios de gobernanza en instrumentos concretos de evaluación, protocolos de validación e investigación institucional.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-label">Head of Research<br>2021 – Present</div>
+          <div>
+            <h3 data-lang="en">AI Ethics Tools &amp; Governance Protocols · FIBE Consultora</h3>
+            <h3 data-lang="es">Herramientas de Ética de IA y Protocolos de Gobernanza · FIBE Consultora</h3>
+            <p data-lang="en">Leading applied research initiatives in collaboration with academic institutions in Brazil and the United States. Focused on human-centered AI systems—developing concrete ethical evaluation tools, model validation protocols, and governance methodologies that operationalize accountability, fairness, trust, and human oversight.</p>
+            <p data-lang="es">Dirección de iniciativas de investigación aplicada en colaboración con instituciones académicas de Brasil y Estados Unidos. Foco en sistemas de IA centrados en las personas: diseño de herramientas concretas de evaluación ética, protocolos de validación de modelos y metodologías de gobernanza para hacer operativas la rendición de cuentas, la equidad, la confianza y la supervisión humana.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-label">Research Group Lead<br>2025 – Present</div>
+          <div>
+            <h3 data-lang="en">AI Integration in Public Administration · University of Buenos Aires</h3>
+            <h3 data-lang="es">Integración de IA en la Administración Pública · Universidad de Buenos Aires</h3>
+            <p data-lang="en">Leading an interdisciplinary research group investigating how artificial intelligence is integrated into public institutions—examining administrative accountability, governance constraints, institutional capacities, and public-interest safeguards.</p>
+            <p data-lang="es">Dirección de un grupo interdisciplinario de investigación sobre la integración de la inteligencia artificial en instituciones públicas, analizando la rendición de cuentas administrativa, los límites de gobernanza, las capacidades estatales y las salvaguardas de interés público.</p>
+          </div>
+        </div>
       </section>
-      <section id="research"><div class="section-head"><div class="kicker">02 / Research</div><div><h2>Questions that matter</h2><p>Exploring the social, institutional and technical dimensions of AI systems.</p></div></div>
-        <div class="item"><div class="item-label">AI Ethics & Governance</div><div><h3>Responsibility, oversight and the conditions of deployment</h3><p>Research interests include AI governance, safety, accountability, human oversight and the social implications of AI systems—particularly the relationship between principles, institutional contexts and practical decisions.</p></div></div>
-        <div class="item"><div class="item-label">Research Group</div><div><h3>AI Ethics · University of Buenos Aires</h3><p>Beginning participation in an interdisciplinary research group focused on questions related to AI ethics.</p></div></div>
+
+      <!-- 02 / EVALUATION & PRACTICE -->
+      <section id="practice">
+        <div class="section-head">
+          <div class="kicker" data-lang="en">02 / Evaluation &amp; Practice</div>
+          <div class="kicker" data-lang="es">02 / Evaluación y Práctica</div>
+          <div>
+            <h2 data-lang="en">Reliability in deployment</h2>
+            <h2 data-lang="es">Confiabilidad en despliegue</h2>
+            <p data-lang="en">Hands-on evaluation of advanced AI systems and clear technical documentation across languages and domains.</p>
+            <p data-lang="es">Evaluación rigurosa de sistemas avanzados de IA y documentación técnica clara en múltiples idiomas y dominios.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-label" data-lang="en">Frontier Evaluation &amp; QA</div>
+          <div class="item-label" data-lang="es">Evaluación de Frontera y QA</div>
+          <div>
+            <h3 data-lang="en">Model evaluation, rubrics &amp; multilingual quality assurance</h3>
+            <h3 data-lang="es">Evaluación de modelos, rúbricas y aseguramiento de calidad multilingüe</h3>
+            <p data-lang="en">Designing and executing structured evaluations across text and speech systems—assessing safety, contextual accuracy, edge-case failure modes, and guideline fidelity under complex scenarios. Experienced in high-standard evaluation and quality assurance workflows for frontier AI systems under strict confidentiality agreements.</p>
+            <p data-lang="es">Diseño y ejecución de evaluaciones estructuradas en sistemas de texto y voz: análisis de seguridad, precisión contextual, modos de fallo en casos límite y cumplimiento de criterios bajo escenarios complejos. Experiencia en flujos de evaluación y aseguramiento de calidad de alto estándar para sistemas de IA de frontera bajo estrictos acuerdos de confidencialidad.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-label" data-lang="en">Technical Writing<br>2020 – Present</div>
+          <div class="item-label" data-lang="es">Redacción Técnica<br>2020 – Actualidad</div>
+          <div>
+            <h3 data-lang="en">Software, APIs &amp; applied AI documentation</h3>
+            <h3 data-lang="es">Documentación de software, APIs e IA aplicada</h3>
+            <p data-lang="en">Independent technical writer and editor working across English, Spanish, and Portuguese (PT-BR). Translating complex architectures, developer workflows, and governance requirements into structured, usable documentation.</p>
+            <p data-lang="es">Redactora y editora técnica independiente en inglés, español y portugués (PT-BR). Traducción de arquitecturas complejas, flujos para desarrolladores y requisitos de gobernanza en documentación clara, estructurada y centrada en el usuario.</p>
+            <a class="more" href="https://celestebox.github.io/technical-writing-portfolio/" target="_blank" rel="noreferrer" data-lang="en">Explore writing portfolio ↗</a>
+            <a class="more" href="https://celestebox.github.io/technical-writing-portfolio/" target="_blank" rel="noreferrer" data-lang="es">Ver portafolio de redacción técnica ↗</a>
+          </div>
+        </div>
       </section>
-      <section id="projects"><div class="section-head"><div class="kicker">03 / Projects</div><div><h2>Building & exploring</h2><p>Independent initiatives and hands-on experiments that bring research questions into practice.</p></div></div>
-        <div class="item"><div class="item-label">Independent Research</div><div><h3 class="project-name">Umbral Público</h3><p>An independent public opinion and social research initiative exploring how people experience public institutions, public services, social relationships and expectations about the future. An inquiry into dimensions of civic and social experience that conventional indicators may overlook.</p><a class="more" href="https://umbralpublico.github.io/umbral-publico" target="_blank" rel="noreferrer">Website ↗</a> &nbsp; <a class="more" href="https://x.com/umbralpublico" target="_blank" rel="noreferrer">X ↗</a> &nbsp; <a class="more" href="https://instagram.com/umbralpublico" target="_blank" rel="noreferrer">Instagram ↗</a></div></div>
-        <div class="item"><div class="item-label">Applied AI / RAG</div><div><h3 class="project-name">Monday 9AM</h3><p>A retrieval-augmented assistant designed to help engineering teams translate AI governance principles into practical deployment decisions, connecting frameworks and standards with questions that arise during implementation.</p><a class="more" href="https://github.com/CelesteBox/Lunes_9AM/tree/main" target="_blank" rel="noreferrer">Explore the project on GitHub ↗</a></div></div>
-        <div class="item"><div class="item-label">Learning by building</div><div><h3 class="project-name">Python, automation & systems</h3><p>Ongoing technical exploration through small tools, programming practice and experiments in how systems work, with an emphasis on fundamentals and learning through implementation.</p><a class="more" href="https://github.com/CelesteBox" target="_blank" rel="noreferrer">See projects ↗</a></div></div>
+
+      <!-- 03 / PROJECTS -->
+      <section id="projects">
+        <div class="section-head">
+          <div class="kicker" data-lang="en">03 / Projects</div>
+          <div class="kicker" data-lang="es">03 / Proyectos</div>
+          <div>
+            <h2 data-lang="en">Building &amp; investigating</h2>
+            <h2 data-lang="es">Construcción e investigación</h2>
+            <p data-lang="en">Independent initiatives and applied tools that turn governance and social research questions into working artifacts.</p>
+            <p data-lang="es">Iniciativas independientes y herramientas aplicadas que convierten preguntas de gobernanza e investigación social en artefactos concretos.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-label" data-lang="en">Independent Research</div>
+          <div class="item-label" data-lang="es">Investigación Independiente</div>
+          <div>
+            <h3 class="project-name">Umbral Público</h3>
+            <p data-lang="en">An independent public opinion and social research initiative exploring how people experience public institutions, public services, social relationships, and expectations about the future—capturing civic dimensions that conventional indicators often overlook.</p>
+            <p data-lang="es">Iniciativa independiente de opinión pública e investigación social que explora cómo las personas experimentan las instituciones públicas, los servicios, los vínculos sociales y las expectativas sobre el futuro, capturando dimensiones cívicas que los indicadores convencionales suelen pasar por alto.</p>
+            <a class="more" href="https://umbralpublico.github.io/umbral-publico" target="_blank" rel="noreferrer"><span data-lang="en">Website ↗</span><span data-lang="es">Sitio web ↗</span></a> &nbsp;
+            <a class="more" href="https://x.com/umbralpublico" target="_blank" rel="noreferrer">X ↗</a> &nbsp;
+            <a class="more" href="https://instagram.com/umbralpublico" target="_blank" rel="noreferrer">Instagram ↗</a>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-label">Applied AI / RAG</div>
+          <div>
+            <h3 class="project-name">Monday 9AM</h3>
+            <p data-lang="en">A retrieval-augmented assistant designed to help engineering and product teams translate AI governance principles into practical deployment decisions, connecting standards and risk frameworks with concrete implementation questions.</p>
+            <p data-lang="es">Asistente basado en generación aumentada por recuperación (RAG) diseñado para ayudar a equipos de ingeniería y producto a traducir principios de gobernanza de IA en decisiones prácticas de despliegue, conectando estándares y marcos de riesgo con preguntas reales de implementación.</p>
+            <a class="more" href="https://github.com/CelesteBox/Lunes_9AM/tree/main" target="_blank" rel="noreferrer"><span data-lang="en">Explore on GitHub ↗</span><span data-lang="es">Ver en GitHub ↗</span></a>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-label" data-lang="en">Applied Tooling</div>
+          <div class="item-label" data-lang="es">Herramientas Aplicadas</div>
+          <div>
+            <h3 class="project-name" data-lang="en">Python, automation &amp; evaluation workflows</h3>
+            <h3 class="project-name" data-lang="es">Python, automatización y flujos de evaluación</h3>
+            <p data-lang="en">Developing lightweight tools, automated research pipelines, and technical prototypes in Python to test evaluation methodologies, data workflows, and system behavior hands-on.</p>
+            <p data-lang="es">Desarrollo de herramientas ligeras, flujos automatizados de investigación y prototipos técnicos en Python para poner a prueba metodologías de evaluación, procesamiento de datos y comportamiento de sistemas en la práctica.</p>
+            <a class="more" href="https://github.com/CelesteBox" target="_blank" rel="noreferrer"><span data-lang="en">See repositories ↗</span><span data-lang="es">Ver repositorios ↗</span></a>
+          </div>
+        </div>
       </section>
-      <section id="writing"><div class="section-head"><div class="kicker">04 / Writing</div><div><h2>Ideas in progress</h2><p>Writing, documentation and reflections on technology, ethics, systems and the questions that emerge where they meet.</p></div></div><div class="writing-links"><a href="https://medium.com/@celeste_box" target="_blank" rel="noreferrer">Essays on Medium ↗</a><a href="https://celestebox.github.io/technical-writing-portfolio/" target="_blank" rel="noreferrer">Technical writing ↗</a><a href="https://uba.academia.edu/CelesteBox" target="_blank" rel="noreferrer">Academic work ↗</a></div></section>
+
+      <!-- 04 / WRITING -->
+      <section id="writing">
+        <div class="section-head">
+          <div class="kicker" data-lang="en">04 / Writing</div>
+          <div class="kicker" data-lang="es">04 / Escritura</div>
+          <div>
+            <h2 data-lang="en">Essays, docs &amp; notes</h2>
+            <h2 data-lang="es">Ensayos, documentación y notas</h2>
+            <p data-lang="en">Writing on AI governance, model evaluation, institutional accountability, and technical systems.</p>
+            <p data-lang="es">Textos sobre gobernanza de la IA, evaluación de modelos, rendición de cuentas institucional y sistemas técnicos.</p>
+          </div>
+        </div>
+        <div class="writing-links">
+          <a href="https://medium.com/@celeste_box" target="_blank" rel="noreferrer"><span data-lang="en">Essays on Medium ↗</span><span data-lang="es">Ensayos en Medium ↗</span></a>
+          <a href="https://substack.com/@celestebox" target="_blank" rel="noreferrer">Substack ↗</a>
+          <a href="https://celestebox.github.io/technical-writing-portfolio/" target="_blank" rel="noreferrer"><span data-lang="en">Technical writing ↗</span><span data-lang="es">Redacción técnica ↗</span></a>
+          <a href="https://uba.academia.edu/CelesteBox" target="_blank" rel="noreferrer"><span data-lang="en">Academic work ↗</span><span data-lang="es">Producción académica ↗</span></a>
+        </div>
+      </section>
     </main>
-    <footer><div><div class="footname">Celeste Box</div><div>Research · Technology · Practice</div></div><div><a href="https://linkedin.com/in/incbox" target="_blank" rel="noreferrer">Contact via LinkedIn ↗</a><br><a href="https://x.com/Celeste_Box" target="_blank" rel="noreferrer">X ↗</a></div></footer>
+
+    <footer>
+      <div>
+        <div class="footname">Celeste Box</div>
+        <div>AI Ethics · Governance · Evaluation Tooling</div>
+      </div>
+      <div>
+        <a href="https://linkedin.com/in/incbox" target="_blank" rel="noreferrer"><span data-lang="en">Contact via LinkedIn ↗</span><span data-lang="es">Contacto vía LinkedIn ↗</span></a><br>
+        <a href="https://x.com/Celeste_Box" target="_blank" rel="noreferrer">X ↗</a>
+      </div>
+    </footer>
   </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      try { localStorage.setItem('site_lang', lang); } catch (e) {}
+    }
+    (function initLang() {
+      try {
+        const saved = localStorage.getItem('site_lang');
+        if (saved === 'es' || saved === 'en') setLang(saved);
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
